@@ -32,6 +32,9 @@ jobs:
           - name: sv-parser
             deps: cargo
             rust_ver: "1.94"
+          - name: ferrooxide
+            deps: cargo
+            rust_ver: "1.94"
           - name: tree-sitter-systemverilog
             deps: gcc
           - name: tree-sitter-verilog
