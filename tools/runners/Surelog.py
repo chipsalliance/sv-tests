@@ -30,6 +30,13 @@ class Surelog(BaseRunner):
 
         if params['mode'] in ["parsing", "preprocessing"]:
             self.cmd.append('-noelab')
+        else:
+            # Elaborate the UHDM model in memory (it is still not written):
+            # the semantic checks (UhdmLint -- unpacked-array shapes, enum
+            # and class assignment compatibility, illegal constructor calls,
+            # wire LHS in procedural code, ...) run on the elaborated model
+            # only.  Without it 59 should-fail tests are accepted.
+            self.cmd.append('-elabuhdm')
 
         # silence surelog
         self.cmd.append("-nonote")
