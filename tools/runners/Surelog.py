@@ -58,7 +58,9 @@ class Surelog(BaseRunner):
 
         top = params['top_module'].strip()
         if top:
-            self.cmd.append('--top-module ' + top)
+            # Two argv entries: Surelog does not split '--top-module X' and
+            # silently elaborates every uninstantiated module as a top.
+            self.cmd += ['--top-module', top]
 
         # lowmem option
         if "black-parrot" in params["tags"]:
