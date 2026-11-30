@@ -30,12 +30,15 @@ class Surelog(BaseRunner):
 
         if params['mode'] in ["parsing", "preprocessing"]:
             self.cmd.append('-noelab')
-        else:
+        elif "uvm" not in params["tags"]:
             # Elaborate the UHDM model in memory (it is still not written):
             # the semantic checks (UhdmLint -- unpacked-array shapes, enum
             # and class assignment compatibility, illegal constructor calls,
             # wire LHS in procedural code, ...) run on the elaborated model
-            # only.  Without it 59 should-fail tests are accepted.
+            # only.  Without it ~75 should-fail tests are accepted.
+            # Not on UVM testbenches: elaborating all of UVM exceeds the
+            # 900 s timeout on most of them, and its hierarchical-reference
+            # binding still reports false errors there (145 rows).
             self.cmd.append('-elabuhdm')
 
         # silence surelog
