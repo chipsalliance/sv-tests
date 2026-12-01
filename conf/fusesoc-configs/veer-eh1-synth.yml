@@ -9,7 +9,7 @@
 
 name: veer-eh1
 description: Full VeeR EH1 core test
-top_module: veer-eh1_wrapper
+top_module: veer_wrapper
 tags: veer-eh1
 path: third_party/cores/veer-eh1
 command: fusesoc --cores-root third_party/cores/veer-eh1 run --target=synth --setup --build-root build/veer-eh1_synth chipsalliance.org:cores:VeeR_EH1:1.8
