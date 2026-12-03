@@ -23,8 +23,23 @@ class Surelog(BaseRunner):
     def prepare_run_cb(self, tmp_dir, params):
         self.cmd = [self.executable, '-nopython', '-parse']
 
+        # No runner reads the UHDM database, and writing it is the largest
+        # cost on the big designs: 160 s of bp_multicore_4's 460 s, and a
+        # 6.8 GB file.
+        self.cmd.append('-nouhdm')
+
         if params['mode'] in ["parsing", "preprocessing"]:
             self.cmd.append('-noelab')
+        elif "uvm" not in params["tags"]:
+            # Elaborate the UHDM model in memory (it is still not written):
+            # the semantic checks (UhdmLint -- unpacked-array shapes, enum
+            # and class assignment compatibility, illegal constructor calls,
+            # wire LHS in procedural code, ...) run on the elaborated model
+            # only.  Without it ~75 should-fail tests are accepted.
+            # Not on UVM testbenches: elaborating all of UVM exceeds the
+            # 900 s timeout on most of them, and its hierarchical-reference
+            # binding still reports false errors there (145 rows).
+            self.cmd.append('-elabuhdm')
 
         # silence surelog
         self.cmd.append("-nonote")
@@ -43,7 +58,9 @@ class Surelog(BaseRunner):
 
         top = params['top_module'].strip()
         if top:
-            self.cmd.append('--top-module ' + top)
+            # Two argv entries: Surelog does not split '--top-module X' and
+            # silently elaborates every uninstantiated module as a top.
+            self.cmd += ['--top-module', top]
 
         # lowmem option
         if "black-parrot" in params["tags"]:
