@@ -23,7 +23,8 @@ union {
 initial begin
 	un.v1 = 8'd140;
 	$display(":assert: (%d == 140)", un.v1);
-	$display(":assert: (%d == 12)", un.v2);
+	un.v2 = 4'd5;
+	$display(":assert: (%d == 5)", un.v2);
 end
 
 endmodule
