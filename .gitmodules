@@ -109,3 +109,7 @@
 [submodule "third_party/tools/uhdm2rtlil"]
 	path = third_party/tools/uhdm2rtlil
 	url = https://github.com/chipsalliance/uhdm2rtlil.git
+[submodule "third_party/tools/ferrooxide"]
+	path = third_party/tools/ferrooxide
+	url = https://github.com/freand76/ferrooxide
+	branch = main
