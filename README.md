@@ -47,6 +47,33 @@ If you don't want to generate the report file, but are interested in just runnin
 make tests
 ```
 
+### Running one runner or a single test
+
+By default `make` discovers every runner in `tools/runners` and creates a target for each runner/test pair. To restrict a run to one runner, override `RUNNERS` on the command line:
+
+```bash
+make RUNNERS=Verilator tests
+```
+
+`RUNNERS` also accepts a space-separated list, for example `make RUNNERS="Verilator Icarus" tests`. Run `make info` to see which runners are currently detected.
+
+To run a single test, ask `make` for that test's log target. The log path is `out/logs/<runner>/<path-to-test>.log`:
+
+```bash
+make out/logs/Verilator/tests/chapter-11/11.10.1--string_copy.sv.log
+```
+
+The runner can also be invoked directly. `tools/runner` imports the runner module from `RUNNERS_DIR`, so that variable (and the other paths below) must be exported; omitting `RUNNERS_DIR` produces `Unable to load runner module: No module named 'Verilator'`. `--out` is still required, and using the same path as `make` keeps the reports consistent:
+
+```bash
+OUT_DIR=./out CONF_DIR=./conf TESTS_DIR=./tests \
+RUNNERS_DIR=./tools/runners THIRD_PARTY_DIR=./third_party \
+./tools/runner \
+  --runner Verilator \
+  --test tests/chapter-11/11.10.1--string_copy.sv \
+  --out out/logs/Verilator/tests/chapter-11/11.10.1--string_copy.sv.log
+```
+
 ## Adding new test cases
 
 Adding a new test case is a two step process.
