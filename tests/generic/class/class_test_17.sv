@@ -12,8 +12,12 @@
 :description: Test
 :tags: 6.15 8.3
 */
+interface x_if;
+endinterface
+
 class Foo #(type IFType=virtual x_if);
 endclass
 
 module test;
+  Foo foo;
 endmodule
