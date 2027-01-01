@@ -21,7 +21,7 @@ logic b = 2;
 initial begin
 	a = 1;
 	b = a;
-	$display(":assert: (%d == %d)", a, b);
+	if (a !== b) $fatal(1, "Assertion failed: a=%d != b=%d", a, b);
 end
 
 endmodule
