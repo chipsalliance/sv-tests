@@ -11,7 +11,7 @@
 :name: proc_assignment__bad
 :description: continuous assignment with delay test
 :should_fail_because: Illegal to procedurally assign to wire, IEEE Table 10-1
-:tags: 10.3
+:tags: 10.4
 :type: simulation elaboration
 */
 module top(input a, input b);
