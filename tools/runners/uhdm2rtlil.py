@@ -10,6 +10,7 @@
 # SPDX-License-Identifier: ISC
 
 import os
+import re
 
 from BaseRunner import BaseRunner
 
@@ -79,9 +80,17 @@ class uhdm2rtlil(BaseRunner):
         self.cmd = ["sh", run]
 
     def get_version_cmd(self):
-        return [self.executable, "-V"]
+        # `yosys -V` is the host's version: the plugin reports its own
+        # release, one line `uhdm2rtlil v0.71.7` (`v0.71.6-203-g<hash>`
+        # between releases).
+        return [
+            self.executable, "-Q", "-p",
+            "plugin -i uhdm2rtlil; uhdm2rtlil_version"
+        ]
 
     def get_version(self):
-        # The yosys version is the host's; the frontend is identified by
-        # its commit.
+        m = re.search(r"^uhdm2rtlil (v\S+)$", super().get_version(), re.M)
+        if m:
+            return f"{self.name} {m.group(1)}"
+        # A plugin without the command: identified by its commit.
         return f"{self.name} {self.get_commit()[:9]}"
