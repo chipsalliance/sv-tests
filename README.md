@@ -112,3 +112,4 @@ Finally the file containing the test case and metadata should be placed in `test
 * [circt-verilog](https://github.com/llvm/circt)
 * [yosys-slang](https://github.com/povik/yosys-slang)
 * [uhdm2rtlil](https://github.com/chipsalliance/uhdm2rtlil)
+* [ferrooxide](https://github.com/freand76/ferrooxide)
